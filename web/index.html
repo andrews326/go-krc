@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Realtime Events Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Realtime Events Dashboard</h1>
+  </header>
+
+  <section class="metrics">
+    <div class="card">
+      <h3>Total Events Today</h3>
+      <span id="totalEvents">0</span>
+    </div>
+    <div class="card">
+      <h3>Average Response (ms)</h3>
+      <span id="avgResponse">0</span>
+    </div>
+    <div class="card">
+      <h3>Unique Users</h3>
+      <span id="uniqueUsers">0</span>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-container">
+      <h3>Events by Page</h3>
+      <canvas id="pageChart"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3>Events by Type</h3>
+      <canvas id="typeChart"></canvas>
+    </div>
+  </section>
+
+  <section class="user-filter">
+    <label>User ID:
+      <input id="userInput" placeholder="e.g. user_62" />
+    </label>
+    <button id="fetchBtn">Fetch Events (Today)</button>
+    <div class="note">Note: API returns events for <strong>today</strong>.</div>
+  </section>
+
+  <section class="tables">
+    <h2>Recent Events (All Users)</h2>
+    <table id="recentEventsTable">
+      <thead>
+        <tr>
+          <th>Event ID</th>
+          <th>User</th>
+          <th>Type</th>
+          <th>Page</th>
+          <th>Response (ms)</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>User Events</h2>
+    <table id="eventsTable">
+      <thead>
+        <tr>
+          <th>Event ID</th>
+          <th>Type</th>
+          <th>Page</th>
+          <th>Response (ms)</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <div id="status" class="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
